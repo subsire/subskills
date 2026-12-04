@@ -106,6 +106,8 @@ Severity represents **merge priority**, not certainty:
 
 When a defect only matters once the feature is released (for example it is behind a disabled flag) and its fix belongs elsewhere, it can be tracked as a follow-up that **blocks release** instead of merge. Say which one it blocks.
 
+A fix in shared code does not by itself belong elsewhere. When the defect breaks one of the ticket's own criteria, the fix belongs to this ticket and PR, even if it also touches other features; say so, so the PR description can name the other features it fixes. A follow-up ticket is for defects outside the ticket's criteria, or for a fix another team owns.
+
 Keep **confidence separate**. Put important unresolved suspicions under `Needs verification` with missing evidence rather than presenting them as confirmed blockers. Never invent confidence percentages. Do not enforce a quota of findings or severities.
 
 ## Default output (in this order)

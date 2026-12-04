@@ -4,6 +4,7 @@
 
 - `code-review-audit`: PR comments carry only what the author can act on: findings, differences from the ticket or design that are the PR's doing, and evidence to supply. Questions for product, design or the ticket owner go on the ticket, and a review with no findings gets a short comment.
 - `code-review-audit`: work beyond the ticket is raised only when it conflicts with the ticket, the design or another ticket, or carries a concrete risk; a ticket that contradicts itself is a ticket problem, not the PR's.
+- `code-review-audit`: a defect that breaks the ticket's own criteria is fixed in the same PR even when the fix is in shared code; follow-up tickets are for defects outside the criteria or owned by another team.
 
 ## 0.2.1
 
