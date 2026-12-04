@@ -4,12 +4,28 @@ Personal Claude Code skills and output styles for engineering workflows.
 
 ## Contents
 
-- `skills/`: standalone skills. See `skills/README.md` for recommended models and installation.
+- `skills/`: the skills. See `skills/README.md` for recommended models and manual installation.
 - `output-styles/`: output styles.
+- `.claude-plugin/`: plugin and marketplace manifests.
+
+## Install
+
+The repo is a Claude Code plugin with its own marketplace. In Claude Code, run:
+
+```text
+/plugin marketplace add subsire/subskills
+/plugin install subskills@subskills
+```
+
+Restart Claude Code. Plugin skills are namespaced, so `task-kickoff` runs as `/subskills:task-kickoff`, and the output style appears in `/output-style` as `subskills:Engineering colleague`.
+
+Update with `/plugin marketplace update subskills`. Changes reach installed copies only after the `version` in `.claude-plugin/plugin.json` is bumped. Uninstall with `/plugin uninstall subskills@subskills`.
+
+To install a single skill, or to edit skills and see changes immediately, symlink them instead: see `skills/README.md`.
 
 ## Skills
 
-The skills assume Linear for tickets and GitHub for pull requests. "Needs" lists the tools each one uses.
+The skills assume Linear for tickets and GitHub for pull requests. "Needs" lists the tools each one uses. The Run lines use the short names of a manual install; add the `subskills:` prefix when installed as a plugin.
 
 ### Tickets and code
 
@@ -33,7 +49,7 @@ The skills assume Linear for tickets and GitHub for pull requests. "Needs" lists
 
 ### Retrospectives
 
-Both retro skills keep the team's Notion and Linear IDs as placeholders in their References section. Fill them in before installing.
+Both retro skills keep the team's Notion and Linear IDs as placeholders in their References section. Fill them in for a manual install; otherwise the skill asks for them.
 
 - **`retro-prepare`**: prepares the next retro. It polishes the discussion topics with you until you approve them, creates the Notion page from the template with a review of open actions, creates the Linear milestone, and drafts the Slack announcement without sending it.
 
@@ -49,7 +65,7 @@ Both retro skills keep the team's Notion and Linear IDs as placeholders in their
 | ----------------------- | ------------------------------------------------------- |
 | `Engineering colleague` | Direct, pragmatic answers without filler or scope creep |
 
-Copy or symlink the file into your personal output styles directory, then select it with `/output-style`:
+The plugin includes it. Without the plugin, copy or symlink the file into your personal output styles directory, then select it with `/output-style`:
 
 ```bash
 mkdir -p ~/.claude/output-styles

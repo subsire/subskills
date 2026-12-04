@@ -1,6 +1,6 @@
 # Skills
 
-Standalone Claude Code skills that can be installed independently without enabling a plugin.
+Claude Code skills. Install them all with the `subskills` plugin (see the main README), or install one at a time as below.
 
 ## Available skills
 
@@ -13,9 +13,9 @@ Standalone Claude Code skills that can be installed independently without enabli
 | `/task-kickoff`      | Kick off a Linear ticket: gather context, create the branch, ask clarifying questions | Opus 5.5 or Fable 5.2 | high or extra |
 | `/ticket-estimate`   | Size a ticket on the team's standard T-shirt scale                                    | Sonnet 5.5            | medium        |
 
-## Install in Claude Code
+## Install one skill manually
 
-Copy or symlink a skill directory into your personal skills directory:
+Copy or symlink a skill directory into your personal skills directory. A symlink picks up edits immediately, without a version bump:
 
 ```bash
 mkdir -p ~/.claude/skills

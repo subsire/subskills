@@ -1,0 +1,18 @@
+{
+  "name": "subskills",
+  "owner": {
+    "name": "subsire",
+    "url": "https://github.com/subsire"
+  },
+  "metadata": {
+    "description": "Personal Claude Code skills for engineering workflows."
+  },
+  "plugins": [
+    {
+      "name": "subskills",
+      "source": "./",
+      "description": "Engineering workflow skills: ticket kickoff, ticket estimates, code review with an acceptance-criteria gate, FigJam epic boards and team retros, plus the Engineering colleague output style.",
+      "category": "productivity"
+    }
+  ]
+}
