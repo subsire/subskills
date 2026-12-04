@@ -1,6 +1,6 @@
 ---
 name: code-review-audit
-description: Evidence-based review of branch or PR changes across repositories. Assess intended behavior, project instructions, risk, tests, UI behavior, and maintainability; validate findings and report uncertainty. Draft PR comments only on request.
+description: Evidence-based review of branch or PR changes across repositories. First gate on the ticket's acceptance criteria and recommend requesting changes when they are clearly unmet. Then assess intended behavior, project instructions, risk, tests, UI behavior, and maintainability; validate findings and report uncertainty. Draft PR comments only on request.
 ---
 
 # Code Review Audit
@@ -33,18 +33,31 @@ You are a **reviewer first, not an implementer**. Identify consequential problem
 - Establish the comparison base/head and requested scope: PR, ticket, feature, step, files, and behaviors. Prefer explicit user scope over broader PR context. Use out-of-scope code to understand dependencies, but do not raise unrelated findings there.
 - If a material ambiguity would change findings, ask one focused question; otherwise state a reasonable scope and proceed. Do not assume every step of a multi-step feature is in scope.
 - Read the PR description, ticket, acceptance criteria, and accessible linked specifications (PRD, Figma, videos) when relevant. If a resource is unavailable, say so; do not imply it was reviewed.
-- If ticket/criteria are missing, **do not block the whole review**. Evaluate technical correctness and other supported dimensions; mark feature completeness as limited or unverified.
+- If ticket/criteria are missing, skip the acceptance gate and **do not block the whole review**. Evaluate technical correctness and other supported dimensions; mark feature completeness as limited or unverified.
 - Summarize separately **what was requested** and **what the implementation appears to do**. Distinguish explicit requirements from inferred expectations.
 - Treat **open questions** raised in the PR, ticket comments, and linked discussions as review inputs. Resolve each with evidence where you can, and classify the rest as answered by code, needing product/design, or needing another team.
 - Note work **beyond the ticket** (extra features, app-wide visual changes, refactors) and whether it should be split out or confirmed by its owner.
 
-### 2. Discover and check project instructions
+### 2. Acceptance gate
+
+Before any deeper investigation, check whether the change delivers its in-scope acceptance criteria. Read only the ticket, the PR description, the diff, and the minimum surrounding code needed to locate each criterion's implementation. Run the gate yourself, before any delegation.
+
+- Skip the gate when no ticket or acceptance criteria are available, or when the user asks for a full review regardless.
+- If the PR clearly targets a different ticket than the one supplied (its title, branch, commits, or the ticket's linked PRs disagree), do not run the gate: ask which ticket applies.
+- Criteria are the ticket's explicit requirements: its acceptance-criteria section, or the requirement bullets of its description when it has none. Details that appear only in a design or prototype are not gate criteria unless the ticket says the design is the spec; raise mismatches as open questions. Every criterion is mandatory unless the ticket marks it optional or out of scope.
+- Judge only against the in-scope criteria from step 1. When the ticket or user states an agreed partial scope, criteria outside it are not part of the gate. A deferral stated only in the PR is not agreed scope: judge the criterion as usual and raise the deferral as a question for the ticket owner.
+- Classify each mandatory criterion as **supported** (the code implements it, even if not observed running), **missing** (no implementation found), **contradicted** (implemented differently from what was asked), or **not verified** (the code alone cannot tell; it needs execution, UI checks, or deeper investigation).
+- **Fail the gate only on clear evidence:** at least one mandatory in-scope criterion is missing or contradicted, and a search of the diff and the obviously related files finds no implementation elsewhere. `Not verified` never fails the gate.
+- If the gate fails, **stop**: skip the remaining steps and use the gate-failure output.
+- If the gate passes, reuse its classification for feature completeness in step 5 instead of redoing it.
+
+### 3. Discover and check project instructions
 
 - Find applicable repository and nested `AGENTS.md`, relevant `SKILL.md` files, architecture/testing guidelines, and other explicit project rules. Apply only instructions whose scope and purpose match the change, resolving precedence and distinguishing requirements from suggestions.
 - Check the code for **concrete compliance** with these instructions and whether changes make documentation or instructions outdated. Describe the impact of meaningful deviations; do not invent violations for stylistic differences.
 - Whether an agent **actually used** an instruction or skill is distinct from whether the result complies. Assert usage only with supporting traces/logs; otherwise say `usage not verifiable` when material.
 
-### 3. Build system context and prioritize risk
+### 4. Build system context and prioritize risk
 
 - Follow important call sites, state transitions, validation, APIs, persistence paths, tests, project conventions, and safeguards **outside the diff** when needed. Avoid judging isolated lines.
 - Prioritize risks in authentication, authorization, tenant boundaries, data loss, migrations, public interfaces, concurrency, external side effects, complex UI flows, and wide-ranging architectural changes.
@@ -52,16 +65,16 @@ You are a **reviewer first, not an implementer**. Identify consequential problem
 - Check **release context**: feature flags, environments where the feature is enabled, and rollout state. It decides whether a defect blocks merge, blocks release, or can be tracked as a follow-up.
 - Scale investigation to impact, reversibility, breadth, and strength of evidence. Diff size is a signal, not proof of bad design.
 
-### 4. Investigate behavior, architecture, and test quality
+### 5. Investigate behavior, architecture, and test quality
 
-- **Feature completeness:** compare in-scope acceptance criteria with implementation, including edge cases and regressions. Track each material criterion internally as **supported / contradicted / not verified**. An evidenced failure of a mandatory, in-scope criterion is ordinarily **MUST HAVE** unless an explicitly agreed partial scope changes that expectation. Lack of evidence alone is not a blocker.
+- **Feature completeness:** compare in-scope acceptance criteria with implementation, including edge cases and regressions. Track each material criterion internally as **supported / missing / contradicted / not verified**. An evidenced failure of a mandatory, in-scope criterion is ordinarily **MUST HAVE** unless an explicitly agreed partial scope changes that expectation. Lack of evidence alone is not a blocker.
 - **Potential bugs:** inspect control/data flow, state transitions, boundaries, errors, concurrency, loading, stale state, persistence, and regressions.
 - **Maintainability:** assess fit with architecture and established conventions, duplicated behavior, unnecessary dependencies/abstractions, complexity, and clarity of contracts. Treat casts, comments, mocks, and defensive checks as contextual signals, not automatic violations. When the change makes an already central file markedly larger or mixes responsibilities in it, name the concrete split (which responsibilities, and what it makes testable).
 - **Security and performance:** focus on concrete risk mechanisms and relevant workloads. Check safeguards applied elsewhere before reporting a gap; avoid hypothetical performance concerns without a credible impact.
 - **Tests:** identify important behaviors without meaningful regression protection, including tests that merely echo the implementation. Do not leave generic “missing tests” comments; name the behavior at risk and why coverage matters.
 - **Instruction compliance:** check applicable `AGENTS.md`, `SKILL.md`, and project-specific rules; do not confuse conformity with observed usage.
 
-### 5. For UI-heavy changes, plan behavioral verification
+### 6. For UI-heavy changes, plan behavioral verification
 
 - Determine whether behavior or visual interaction is central to the change. Identify available evidence: an already-running app, Storybook, safe browser tooling, existing UI tests, screenshots, videos, Figma, and product specifications. Do **not** insist on Storybook for every frontend diff.
 - **Look for an already-running app early** (for example a dev server listening locally on the reviewed checkout) and use it read-only in the first pass, rather than leaving UI behavior unverified.
@@ -71,7 +84,7 @@ You are a **reviewer first, not an implementer**. Identify consequential problem
 - If UI execution is blocked (for example by MSW/service-worker restrictions), briefly diagnose without repeated unproductive retries. Consider existing tests, static traces, accessible recordings/screenshots, or request **one targeted manual check** from the user that resolves a meaningful uncertainty. Do not turn unobserved behavior into a confirmed finding.
 - Distinguish **observation** (what was actually seen), **inferred cause** (what code suggests), and **impact** (why it matters). Screenshots may confirm a symptom without proving its root cause.
 
-### 6. Challenge and validate candidate findings
+### 7. Challenge and validate candidate findings
 
 - For each candidate, identify the changed line or best relevant entry point, triggering conditions, expected vs actual behavior, and plausible impact.
 - **Seek counterevidence first.** What existing fetch, validation, permission check, component convention, state update, or call site might disprove the concern? Check those paths when feasible. A plausible code smell is not by itself a finding.
@@ -95,6 +108,8 @@ Keep **confidence separate**. Put important unresolved suspicions under `Needs v
 
 ## Default output (in this order)
 
+Use this when the acceptance gate passed or was skipped.
+
 **1. Expected change** — One short paragraph: what the in-scope work was supposed to deliver, citing available requirements or clearly marking inference.
 
 **2. Implementation summary** — One short paragraph: how the change was implemented, affected components and any notable unrelated changes; describe before judging. For flows that write in several steps, say which user action triggers which requests, in what order.
@@ -111,10 +126,21 @@ Keep **confidence separate**. Put important unresolved suspicions under `Needs v
 
 **5. Needs verification** — Only material unresolved questions; name the missing evidence and, where useful, one narrowly targeted way to obtain it, with its side effects and cleanup. Omit if empty.
 
-**6. Verification & limitations** — Briefly state what was actually examined/run; what was not accessible or run; material UI/environment limits; and relevant instruction compliance versus unobservable usage. When a ticket exists, list each acceptance criterion as supported / contradicted / not verified, plus work beyond the ticket. Mention outstanding side effects, including test data left in shared environments. Do not claim an overall pass/fail without adequate evidence.
+**6. Verification & limitations** — Briefly state what was actually examined/run; what was not accessible or run; material UI/environment limits; and relevant instruction compliance versus unobservable usage. When a ticket exists, list each acceptance criterion as supported / missing / contradicted / not verified, plus work beyond the ticket. Mention outstanding side effects, including test data left in shared environments. Do not claim an overall pass/fail without adequate evidence.
+
+## Gate-failure output
+
+Use this instead of the default output when the acceptance gate fails:
+
+**1. Recommendation** — Request changes: the PR does not meet the ticket's acceptance criteria. One sentence on what is missing or contradicted.
+
+**2. Acceptance criteria** — Each in-scope criterion as supported / missing / contradicted / not verified, with its evidence: file and lines, or where it was looked for and not found.
+
+**3. Not reviewed** — One sentence: bugs, maintainability, security, tests, and UI behavior were not reviewed, so this is not a statement about code quality; a full review follows once the criteria are met.
 
 ## PR-ready comments (only on explicit request)
 
+- **Gate failure:** draft only the general review comment, listing the unmet criteria and the evidence. No inline comments.
 - **Inline comments:** one per distinct well-supported finding, attached to a relevant changed line and labeled with its severity. Each explains the **problem and impact** in one or two short sentences, adding how it was reproduced when it was. Add a fix direction only when it was agreed with the user or the fix is non-obvious. Do not include speculative, duplicate, or stylistic notes.
 - **File-level comments:** for concerns about a whole file (size, structure, a proposed split) rather than a line.
 - **General review comment:** a few sentences: overall state, blockers and what they block (merge or release), the fixes asked for, and decisions needed from product/design. Do not duplicate every inline comment.
