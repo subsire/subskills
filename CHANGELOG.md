@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- New `code-review-first-pass` agent: `code-review-audit` hands it the first pass on larger changes. It runs on Sonnet with read-only tools and returns candidate findings that the main model verifies. Without the agent, the skill reviews directly and says so.
+
 ## 0.1.1
 
 - `code-review-audit`: when the acceptance gate fails, report nothing outside the acceptance criteria, not even issues noticed in passing.

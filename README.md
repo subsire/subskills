@@ -6,6 +6,7 @@ Personal Claude Code skills and output styles for engineering workflows.
 
 - `skills/`: the skills. See `skills/README.md` for recommended models and manual installation.
 - `output-styles/`: output styles.
+- `agents/`: agents the skills start; not meant to be used directly.
 - `.claude-plugin/`: plugin and marketplace manifests.
 
 ## Install
@@ -37,9 +38,9 @@ The skills assume Linear for tickets and GitHub for pull requests. "Needs" lists
 
   Run: `/ticket-estimate <ticket ID, URL or description>`, or ask for an estimate in conversation.
 
-- **`code-review-audit`**: reviews a branch or PR. It first checks the ticket's acceptance criteria and, when one is clearly missing or contradicted, recommends requesting changes without reviewing the code. Otherwise it checks project instructions, follows the change outside the diff, looks at the running UI read-only, and challenges each finding before reporting it with a merge priority (MUST / SHOULD / NICE TO HAVE). It never edits code and drafts PR comments only on request.
+- **`code-review-audit`**: reviews a branch or PR. It first checks the ticket's acceptance criteria and, when one is clearly missing or contradicted, recommends requesting changes without reviewing the code. Otherwise it checks project instructions, follows the change outside the diff, looks at the running UI read-only, and challenges each finding before reporting it with a merge priority (MUST / SHOULD / NICE TO HAVE). It never edits code and drafts PR comments only on request. On larger changes it hands the first pass to the `code-review-first-pass` agent (Sonnet, read-only) and verifies every finding itself.
 
-  Run: `/code-review-audit [PR, branch or ticket]`. Needs: git, `gh`; Linear MCP for the ticket.
+  Run: `/code-review-audit [PR, branch or ticket]`. Needs: git, `gh`; Linear MCP for the ticket. With a manual install, symlink `agents/code-review-first-pass.md` into `~/.claude/agents/` too; without it the skill reviews everything itself.
 
 ### Planning
 

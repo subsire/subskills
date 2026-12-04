@@ -21,8 +21,9 @@ You are a **reviewer first, not an implementer**. Identify consequential problem
 
 ## Optional cost-aware delegation
 
-- If running on a capable primary model **and** the environment supports assigning a cheaper, sufficiently capable model to a subagent, prefer delegating the **initial code review** to that model when the change is substantial enough for the savings to outweigh delegation overhead. For small changes or unavailable model routing, review directly. Do not claim to have delegated if no subagent was used.
-- The primary agent first determines scope, relevant specifications/instructions, and high-risk areas; provide this context **and repository access**, not just a diff, to the review subagent. The subagent conducts broad exploration, checks counterevidence, and returns concise, traceable candidate findings and uncertainties.
+- When the change is substantial enough for the savings to outweigh delegation overhead, delegate the **initial code review** to the `code-review-first-pass` agent (`subskills:code-review-first-pass` when installed as a plugin). It runs on Sonnet with read-only tools and no shell. For small changes, review directly.
+- If that agent is not available, review directly and say so in Verification & limitations. Do not claim to have delegated if no subagent was used.
+- The primary agent first determines scope, relevant specifications/instructions, and high-risk areas. Give the agent this context and the diff; when the diff is large, give the changed files and the hunks that matter, since it cannot run git.
 - The **primary agent owns the final review**. Independently inspect the evidence behind each retained finding, challenge the subagent's assumptions, and examine the most important risk areas and acceptance criteria for missed problems. Do not merely rubber-stamp the candidate list or needlessly redo the entire review.
 - Both agents follow the same permission limits. Delegation does not authorize experiments, code changes, or publication. Do not sacrifice coverage or correctness to reduce token use; avoid redundant full-repository passes.
 
