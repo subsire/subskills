@@ -4,8 +4,44 @@ Personal Claude Code skills and output styles for engineering workflows.
 
 ## Contents
 
-- `skills/`: standalone skills. See `skills/README.md` for the list, recommended models, and installation.
+- `skills/`: standalone skills. See `skills/README.md` for recommended models and installation.
 - `output-styles/`: output styles.
+
+## Skills
+
+The skills assume Linear for tickets and GitHub for pull requests. "Needs" lists the tools each one uses.
+
+### Tickets and code
+
+- **`task-kickoff`**: starts work on a Linear ticket from the current repository. It reads the ticket, its comments, linked resources and related tickets with their PRs, creates the branch (`feat/ABC-444-short-title`), and asks every question that could change the plan, grouped by spec, design, technical and dependencies. It writes no plan and no code. Notes go to a gitignored `codex-notes/<ID>/kickoff.md`.
+
+  Run: `/task-kickoff <ticket ID or URL> [context]`. Needs: Linear MCP, git.
+
+- **`ticket-estimate`**: sizes a ticket on a T-shirt scale (XS under 3 hours to XL over 5 days). The size covers everything from "In progress" to "Done": code, review, testing, release and proof in production. It proposes a split for an XL and names what is missing when a ticket can't be sized.
+
+  Run: `/ticket-estimate <ticket ID, URL or description>`, or ask for an estimate in conversation.
+
+- **`code-review-audit`**: reviews a branch or PR. It first checks the ticket's acceptance criteria and, when one is clearly missing or contradicted, recommends requesting changes without reviewing the code. Otherwise it checks project instructions, follows the change outside the diff, looks at the running UI read-only, and challenges each finding before reporting it with a merge priority (MUST / SHOULD / NICE TO HAVE). It never edits code and drafts PR comments only on request.
+
+  Run: `/code-review-audit [PR, branch or ticket]`. Needs: git, `gh`; Linear MCP for the ticket.
+
+### Planning
+
+- **`figjam-epic-sync`**: draws a Linear epic on a FigJam ticket-dependency board, or refreshes it: one box per ticket with its size, status stamps, critical-path colours and blocker arrows. It runs one idempotent script, so a second run updates instead of duplicating, and it touches nothing outside the epic's section.
+
+  Run: `/figjam-epic-sync <FigJam section URL> <epic ID or URL> [instructions]`. Needs: Linear MCP, Figma MCP.
+
+### Retrospectives
+
+Both retro skills keep the team's Notion and Linear IDs as placeholders in their References section. Fill them in before installing.
+
+- **`retro-prepare`**: prepares the next retro. It polishes the discussion topics with you until you approve them, creates the Notion page from the template with a review of open actions, creates the Linear milestone, and drafts the Slack announcement without sending it.
+
+  Run: `/retro-prepare <DD/MM/YYYY> [topics or notes]`. Needs: Notion MCP, Linear MCP.
+
+- **`retro-wrap-up`**: turns the retro's FigJam board or notes into the filled Notion page, updated working agreements, and new or updated Linear action issues. It shows the classification and waits for confirmation before writing.
+
+  Run: `/retro-wrap-up <Notion retro page URL> [FigJam URL or notes]`. Needs: Notion MCP, Linear MCP; Figma MCP for a board.
 
 ## Output styles
 

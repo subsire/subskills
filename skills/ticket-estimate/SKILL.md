@@ -60,7 +60,7 @@ The estimate is a responsibility shared by the whole team, not only the assignee
 ## Limits of the scale
 
 - The scale is for tickets. An epic, a project, or a scenario is XL by definition, so the scale cannot compare them. For work of that size, use relative sizes against a named anchor and state clearly that they are not ticket sizes.
-- Reduced capacity, such as days off or a support rotation, does not change the size. The Notion page lists a "delay multiplier" as an open question; do not apply one unless the team asks for it.
+- Reduced capacity, such as days off or a support rotation, does not change the size. Do not apply a "delay multiplier" unless the team asks for it.
 
 ## Output
 
