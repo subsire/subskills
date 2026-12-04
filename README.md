@@ -19,7 +19,7 @@ The repo is a Claude Code plugin with its own marketplace. In Claude Code, run:
 
 Restart Claude Code. Plugin skills are namespaced, so `task-kickoff` runs as `/subskills:task-kickoff`, and the output style appears in `/output-style` as `subskills:Engineering colleague`.
 
-Update with `/plugin marketplace update subskills`. Changes reach installed copies only after the `version` in `.claude-plugin/plugin.json` is bumped. Uninstall with `/plugin uninstall subskills@subskills`.
+Update with `/plugin marketplace update subskills`. Changes reach installed copies only after the `version` in `.claude-plugin/plugin.json` is bumped; `CHANGELOG.md` lists what each version changed. Uninstall with `/plugin uninstall subskills@subskills`.
 
 To install a single skill, or to edit skills and see changes immediately, symlink them instead: see `skills/README.md`.
 

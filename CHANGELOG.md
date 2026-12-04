@@ -1,0 +1,14 @@
+# Changelog
+
+## 0.1.1
+
+- `code-review-audit`: when the acceptance gate fails, report nothing outside the acceptance criteria, not even issues noticed in passing.
+- `code-review-audit`: when the branch is for another ticket, ask which ticket applies without predicting the outcome against the supplied one.
+- New `claude plugin eval` cases for the acceptance gate in `evals/code-review-audit/`: a branch that meets its ticket, one that misses criteria, and one for another ticket.
+
+## 0.1.0
+
+- First plugin release, installable with `/plugin install subskills@subskills`.
+- Skills: `code-review-audit`, `figjam-epic-sync`, `retro-prepare`, `retro-wrap-up`, `task-kickoff`, `ticket-estimate`.
+- Output style: Engineering colleague.
+- `code-review-audit` starts with an acceptance gate: it recommends requesting changes, without reviewing the code, when the ticket's criteria are clearly unmet.
