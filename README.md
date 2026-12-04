@@ -50,7 +50,7 @@ The skills assume Linear for tickets and GitHub for pull requests. "Needs" lists
 
 ### Retrospectives
 
-Both retro skills keep the team's Notion and Linear IDs as placeholders in their References section. Fill them in for a manual install; otherwise the skill asks for them.
+Both retro skills read the team's Notion and Linear IDs and their shared conventions from `skills/retro-prepare/retro-rules.md`. The IDs are placeholders: fill them in for a manual install; otherwise the skill asks for them. A manual install of `retro-wrap-up` needs `retro-prepare` installed next to it.
 
 - **`retro-prepare`**: prepares the next retro. It polishes the discussion topics with you until you approve them, creates the Notion page from the template with a review of open actions, creates the Linear milestone, and drafts the Slack announcement without sending it.
 

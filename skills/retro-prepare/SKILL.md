@@ -16,22 +16,9 @@ The goal is a ready-to-use retro page with well-framed discussion topics, the li
 - First token: retro date (`DD/MM/YYYY`). Ask for it if missing.
 - Remaining text: optional topics, notes or context. Treat it as the starting point for the topics phase, not as final content.
 
-## References
+## References and conventions
 
-Replace the placeholders with your team's values before installing. If a value is still a placeholder, ask the user for it.
-
-- Notion main page (Engineering Retros): `<notion-main-page-id>`
-- Notion template page (Retro #0 — Template): `<notion-template-page-id>`
-- Linear project (Engineering Retro Actions): `<linear-project-url>`
-- Linear team: `<linear-team-key>`
-
-## Conventions
-
-- Retro page title: `Retro #N — DD/MM/YYYY`, where N = last retro number + 1.
-- Linear milestone per retro: `Retro #N — DD/MM/YYYY`.
-- Milestone = retro where the action was agreed, or where its scope was last changed. No due dates: the milestone is the only date reference.
-- Every open issue in the project is reviewed at each retro, whatever its milestone.
-- Topic structure (from the template): `### <title>` toggle heading with `#### Context`, `#### Observations`, `#### Discussion`, `#### Decisions & action items` (left empty).
+Read [`retro-rules.md`](retro-rules.md) before anything else. It holds the team's Notion and Linear references and the conventions shared with `retro-wrap-up`.
 
 ## Steps
 

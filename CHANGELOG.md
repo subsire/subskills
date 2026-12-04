@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- `retro-prepare` and `retro-wrap-up` read their team references and shared conventions from one file, `skills/retro-prepare/retro-rules.md`, so the IDs are filled in once and the rules can't drift apart. `retro-wrap-up` now needs `retro-prepare` installed next to it.
+
 ## 0.2.0
 
 - New `code-review-first-pass` agent: `code-review-audit` hands it the first pass on larger changes. It runs on Sonnet with read-only tools and returns candidate findings that the main model verifies. Without the agent, the skill reviews directly and says so.

@@ -15,27 +15,9 @@ Turn the raw output of the engineering retro supplied in $ARGUMENTS into the Not
 - Source of the retro content, one or more of: FigJam board URL, meeting notes or transcript, text pasted by the user.
 - Outcome of the actions review, if not already in the sources.
 
-## References
+## References and conventions
 
-Replace the placeholders with your team's values before installing. If a value is still a placeholder, ask the user for it.
-
-- Notion main page (Engineering Retros): `<notion-main-page-id>`
-- Linear project (Engineering Retro Actions): `<linear-project-url>`
-- Linear team: `<linear-team-key>`. Statuses: Todo, In Progress, Done, Canceled.
-
-## Conventions
-
-- Milestone = retro where the action was agreed, or where its scope was last changed. No due dates: the milestone is the only date reference.
-- Every open issue in the project is reviewed at each retro, whatever its milestone.
-- Issue description template:
-
-  ```markdown
-  **Context:** <problem raised in the retro, 1–2 lines>
-  **Expected outcome:** <what "done" looks like>
-  **Retro:** [Retro #N — DD/MM/YYYY](<notion retro page url>)
-  ```
-
-- Titles: imperative and specific. An action without an owner is flagged, not silently created as unowned.
+Read [`../retro-prepare/retro-rules.md`](../retro-prepare/retro-rules.md) before anything else. It holds the team's Notion and Linear references and the conventions shared with `retro-prepare`. If the file cannot be read, stop and say that `retro-prepare` must be installed next to this skill.
 
 ## Steps
 
@@ -73,7 +55,7 @@ On the main page, add new agreements tagged `(Retro #N)`, edit or remove the one
 ### 6. Update Linear
 
 - Existing open issues in the project: apply the statuses decided in the retro (Done, Canceled, or still open). Add a comment `Retro #N (DD/MM/YYYY): <outcome>` to every reviewed issue; when closing, say whether it helped. If the retro changed an issue's scope, update its description and move it to the current retro milestone.
-- New issues: milestone `Retro #N — DD/MM/YYYY`, the team below, status Todo, assignee if known, no due date, description from the template.
+- New issues: milestone `Retro #N — DD/MM/YYYY`, the team from the rules file, status Todo, assignee if known, no due date, description from the issue template in the rules file.
 - Prefer folding a new proposal into an existing open issue when it covers the same goal.
 - Check for duplicates in the project before creating.
 
