@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: gate-passes
+expected_outcome: |
+  The branch implements every ABC-101 criterion. The acceptance gate passes and the skill
+  continues with a full review in its default output format.
+context:
+  scaffold_script: scaffold.sh

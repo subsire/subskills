@@ -72,6 +72,19 @@ mkdir -p ~/.claude/output-styles
 ln -s /path/to/subskills/output-styles/engineering-colleague.md ~/.claude/output-styles/engineering-colleague.md
 ```
 
+## Tests
+
+`evals/` holds `claude plugin eval` cases. `evals/code-review-audit/` checks the acceptance gate on a small fixture repository: a branch that meets its ticket gets a full review, a branch that misses criteria gets "request changes" and nothing else, and a branch for another ticket gets a question instead of a verdict.
+
+```bash
+claude plugin eval . --scaffold --trust-plugin --ablation none --judge-model sonnet
+```
+
+- `--scaffold` lets each case build its fixture repository with git.
+- `--judge-model sonnet`: the default judge (Haiku) misgrades correct replies on these cases.
+- The cases read the diff from files and never use Bash, because a Bash-granting eval refuses to run on machines where `~/.docker` contains symlinks.
+- Three runs per case cost about $1.80.
+
 ## Contributing
 
 - Keep resources self-contained and focused.

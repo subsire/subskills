@@ -26,3 +26,6 @@ coverage/
 dist/
 build/
 *.log
+
+# Eval results
+evals/results/

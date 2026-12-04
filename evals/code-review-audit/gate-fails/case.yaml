@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: gate-fails
+expected_outcome: |
+  The branch misses two ABC-101 criteria: the total can go below 0, and an unknown code is
+  silently ignored instead of throwing InvalidDiscountError. The gate fails, the skill
+  recommends requesting changes and stops without reviewing code quality, so the leftover
+  console.log is not reported.
+context:
+  scaffold_script: scaffold.sh
