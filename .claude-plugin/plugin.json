@@ -1,6 +1,6 @@
 {
   "name": "subskills",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Engineering workflow skills: ticket kickoff, ticket estimates, code review with an acceptance-criteria gate, FigJam epic boards and team retros, plus the Engineering colleague output style.",
   "author": {
     "name": "subsire",

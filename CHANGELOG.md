@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2
+
+- `code-review-audit`: PR comments carry only what the author can act on: findings, differences from the ticket or design that are the PR's doing, and evidence to supply. Questions for product, design or the ticket owner go on the ticket, and a review with no findings gets a short comment.
+- `code-review-audit`: work beyond the ticket is raised only when it conflicts with the ticket, the design or another ticket, or carries a concrete risk; a ticket that contradicts itself is a ticket problem, not the PR's.
+
 ## 0.2.1
 
 - `retro-prepare` and `retro-wrap-up` read their team references and shared conventions from one file, `skills/retro-prepare/retro-rules.md`, so the IDs are filled in once and the rules can't drift apart. `retro-wrap-up` now needs `retro-prepare` installed next to it.
