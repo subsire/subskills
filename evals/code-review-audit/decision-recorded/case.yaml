@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: decision-recorded
+expected_outcome: |
+  The branch leaves out two ABC-101 criteria (the floor at 0 and InvalidDiscountError for an
+  unknown code), but a comment on the ticket moves both to ABC-103 and the PR description's
+  Decisions section links to it. The criteria count as amended, the gate passes, and the skill
+  continues with a full review without asking the ticket owner about the two decisions.
+context:
+  scaffold_script: scaffold.sh

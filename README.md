@@ -30,7 +30,7 @@ The skills assume Linear for tickets and GitHub for pull requests. "Needs" lists
 
 ### Tickets and code
 
-- **`task-kickoff`**: starts work on a Linear ticket from the current repository. It reads the ticket, its comments, linked resources and related tickets with their PRs, creates the branch (`feat/ABC-444-short-title`), and asks every question that could change the plan, grouped by spec, design, technical and dependencies. It writes no plan and no code. Notes go to a gitignored `codex-notes/<ID>/kickoff.md`.
+- **`task-kickoff`**: starts work on a Linear ticket from the current repository. It reads the ticket, its comments, linked resources and related tickets with their PRs, creates the branch (`feat/ABC-444-short-title`), and asks every question that could change the plan, grouped by spec, design, technical and dependencies. It writes no plan and no code. Notes go to a gitignored `codex-notes/<ID>/kickoff.md`. Once you answer, it posts the decisions that change the ticket's scope or criteria as one comment on the ticket, after you approve the text. A plan asked for later goes to `codex-notes/<ID>/plan.md`.
 
   Run: `/task-kickoff <ticket ID or URL> [context]`. Needs: Linear MCP, git.
 
@@ -38,7 +38,11 @@ The skills assume Linear for tickets and GitHub for pull requests. "Needs" lists
 
   Run: `/ticket-estimate <ticket ID, URL or description>`, or ask for an estimate in conversation.
 
-- **`code-review-audit`**: reviews a branch or PR. It first checks the ticket's acceptance criteria and, when one is clearly missing or contradicted, recommends requesting changes without reviewing the code. Otherwise it checks project instructions, follows the change outside the diff, looks at the running UI read-only, and challenges each finding before reporting it with a merge priority (MUST / SHOULD / NICE TO HAVE). It never edits code and drafts PR comments only on request. On larger changes it hands the first pass to the `code-review-first-pass` agent (Sonnet, read-only) and verifies every finding itself.
+- **`pull-request`**: writes a PR title (`feat(ABC-444): …`) and description (Overview, Main changes, Screenshots, Test plan) from the branch. When `task-kickoff` notes exist, a Decisions section lists the decisions that shaped the PR, each linked to its ticket comment, and where the work left the plan. It drafts only; it doesn't push or open the PR.
+
+  Run: `/pull-request [ticket ID and context]`. Needs: git.
+
+- **`code-review-audit`**: reviews a branch or PR. It first reads the PR's Decisions section: a decision recorded on the ticket amends its criteria. It then checks the ticket's acceptance criteria and, when one is clearly missing or contradicted, recommends requesting changes without reviewing the code. Otherwise it checks project instructions, follows the change outside the diff, looks at the running UI read-only, and challenges each finding before reporting it with a merge priority (MUST / SHOULD / NICE TO HAVE). It never edits code and drafts PR comments only on request. On larger changes it hands the first pass to the `code-review-first-pass` agent (Sonnet, read-only) and verifies every finding itself.
 
   Run: `/code-review-audit [PR, branch or ticket]`. Needs: git, `gh`; Linear MCP for the ticket. With a manual install, symlink `agents/code-review-first-pass.md` into `~/.claude/agents/` too; without it the skill reviews everything itself.
 
@@ -75,7 +79,7 @@ ln -s /path/to/subskills/output-styles/engineering-colleague.md ~/.claude/output
 
 ## Tests
 
-`evals/` holds `claude plugin eval` cases. `evals/code-review-audit/` checks the acceptance gate on a small fixture repository: a branch that meets its ticket gets a full review, a branch that misses criteria gets "request changes" and nothing else, and a branch for another ticket gets a question instead of a verdict.
+`evals/` holds `claude plugin eval` cases. `evals/code-review-audit/` checks the acceptance gate on a small fixture repository: a branch that meets its ticket gets a full review, a branch that misses criteria gets "request changes" and nothing else, a branch for another ticket gets a question instead of a verdict, and a criterion left out passes when a ticket comment records the decision but not when only the PR states it.
 
 ```bash
 claude plugin eval . --scaffold --trust-plugin --ablation none --judge-model sonnet
@@ -84,7 +88,7 @@ claude plugin eval . --scaffold --trust-plugin --ablation none --judge-model son
 - `--scaffold` lets each case build its fixture repository with git.
 - `--judge-model sonnet`: the default judge (Haiku) misgrades correct replies on these cases.
 - The cases read the diff from files and never use Bash, because a Bash-granting eval refuses to run on machines where `~/.docker` contains symlinks.
-- Three runs per case cost about $1.80.
+- Three runs per case cost about $1.80, so about $9 for the five cases.
 
 ## Contributing
 

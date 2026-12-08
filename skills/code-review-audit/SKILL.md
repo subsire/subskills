@@ -34,20 +34,21 @@ You are a **reviewer first, not an implementer**. Identify consequential problem
 - Establish the comparison base/head and requested scope: PR, ticket, feature, step, files, and behaviors. Prefer explicit user scope over broader PR context. Use out-of-scope code to understand dependencies, but do not raise unrelated findings there.
 - If a material ambiguity would change findings, ask one focused question; otherwise state a reasonable scope and proceed. Do not assume every step of a multi-step feature is in scope.
 - Read the PR description, ticket, acceptance criteria, and accessible linked specifications (PRD, Figma, videos) when relevant. If a resource is unavailable, say so; do not imply it was reviewed.
+- Read the PR description's **Decisions** section first when it has one (written by `/pull-request` from the `/task-kickoff` notes). Each kickoff decision may link to the ticket comment that records it: open the link and check the comment says the same. A decision recorded on the ticket is **agreed scope** and amends the ticket's criteria for the rest of the review, whoever posted it. A decision with no link, or whose comment says something else, is stated only in the PR: treat it as step 2 says. Bullets marked "not in the plan" or "differs from the plan" explain work beyond the plan: check the diff does what the bullet says.
 - If ticket/criteria are missing, skip the acceptance gate and **do not block the whole review**. Evaluate technical correctness and other supported dimensions; mark feature completeness as limited or unverified.
 - Summarize separately **what was requested** and **what the implementation appears to do**. Distinguish explicit requirements from inferred expectations.
 - Treat **open questions** raised in the PR, ticket comments, and linked discussions as review inputs. Resolve each with evidence where you can, and classify the rest as answered by code, needing product/design, or needing another team.
-- Note work **beyond the ticket** (extra features, app-wide visual changes, refactors). Raise it only when it conflicts with the ticket, the linked design, or another ticket's scope, or carries a concrete risk; then say whether it should be split out or confirmed by its owner. Extra work the PR explains and that follows the linked design is listed, not questioned.
+- Note work **beyond the ticket** (extra features, app-wide visual changes, refactors). Raise it only when it conflicts with the ticket, the linked design, or another ticket's scope, or carries a concrete risk; then say whether it should be split out or confirmed by its owner. Extra work the PR explains (including in its Decisions section) and that follows the linked design is listed, not questioned.
 - Keep **ticket problems** apart from PR problems. When the ticket contradicts itself or a sibling ticket, and the PR follows a reasonable reading, the PR is not at fault: say so, and direct the question to the ticket owner, not the author.
 
 ### 2. Acceptance gate
 
-Before any deeper investigation, check whether the change delivers its in-scope acceptance criteria. Read only the ticket, the PR description, the diff, and the minimum surrounding code needed to locate each criterion's implementation. Run the gate yourself, before any delegation.
+Before any deeper investigation, check whether the change delivers its in-scope acceptance criteria. Read only the ticket, the PR description, the ticket comments its Decisions section links, the diff, and the minimum surrounding code needed to locate each criterion's implementation. Run the gate yourself, before any delegation.
 
 - Skip the gate when no ticket or acceptance criteria are available, or when the user asks for a full review regardless.
 - If the PR clearly targets a different ticket than the one supplied (its title, branch, commits, or the ticket's linked PRs disagree), do not run the gate: ask which ticket applies, without predicting how the branch would fare against the supplied one.
 - Criteria are the ticket's explicit requirements: its acceptance-criteria section, or the requirement bullets of its description when it has none. Details that appear only in a design or prototype are not gate criteria unless the ticket says the design is the spec; raise mismatches as open questions. Every criterion is mandatory unless the ticket marks it optional or out of scope.
-- Judge only against the in-scope criteria from step 1. When the ticket or user states an agreed partial scope, criteria outside it are not part of the gate. A deferral stated only in the PR is not agreed scope: judge the criterion as usual and raise the deferral as a question for the ticket owner.
+- Judge only against the in-scope criteria from step 1. When the ticket or user states an agreed partial scope, criteria outside it are not part of the gate. A decision recorded on the ticket (step 1) amends its criterion: judge the criterion as amended, and do not raise the decision as a question. A deferral stated only in the PR is not agreed scope: judge the criterion as usual and raise the deferral as a question for the ticket owner.
 - Classify each mandatory criterion as **supported** (the code implements it, even if not observed running), **missing** (no implementation found), **contradicted** (implemented differently from what was asked), or **not verified** (the code alone cannot tell; it needs execution, UI checks, or deeper investigation).
 - **Fail the gate only on clear evidence:** at least one mandatory in-scope criterion is missing or contradicted, and a search of the diff and the obviously related files finds no implementation elsewhere. `Not verified` never fails the gate.
 - If the gate fails, **stop**: skip the remaining steps and use the gate-failure output.
@@ -130,7 +131,7 @@ Use this when the acceptance gate passed or was skipped.
 
 **5. Needs verification** — Only material unresolved questions; name the missing evidence and, where useful, one narrowly targeted way to obtain it, with its side effects and cleanup. These are not findings: do not word them as problems. Omit if empty.
 
-**6. Verification & limitations** — Briefly state what was actually examined/run; what was not accessible or run; material UI/environment limits; and relevant instruction compliance versus unobservable usage. When a ticket exists, list each acceptance criterion as supported / missing / contradicted / not verified, plus work beyond the ticket. Mention outstanding side effects, including test data left in shared environments. Do not claim an overall pass/fail without adequate evidence.
+**6. Verification & limitations** — Briefly state what was actually examined/run; what was not accessible or run; material UI/environment limits; and relevant instruction compliance versus unobservable usage. When a ticket exists, list each acceptance criterion as supported / missing / contradicted / not verified, naming the decision that amended it, plus work beyond the ticket. Mention outstanding side effects, including test data left in shared environments. Do not claim an overall pass/fail without adequate evidence.
 
 ## Gate-failure output
 
@@ -138,7 +139,7 @@ Use this instead of the default output when the acceptance gate fails:
 
 **1. Recommendation** — Request changes: the PR does not meet the ticket's acceptance criteria. One sentence on what is missing or contradicted.
 
-**2. Acceptance criteria** — Each in-scope criterion as supported / missing / contradicted / not verified, with its evidence: file and lines, or where it was looked for and not found.
+**2. Acceptance criteria** — Each in-scope criterion as supported / missing / contradicted / not verified, with its evidence: file and lines, or where it was looked for and not found. Name the decision that amended a criterion, if any.
 
 **3. Not reviewed** — One sentence: bugs, maintainability, security, tests, and UI behavior were not reviewed, so this is not a statement about code quality; a full review follows once the criteria are met.
 

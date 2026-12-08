@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- New `pull-request` skill, moved from the `technis` plugin: writes the PR title and description. When `task-kickoff` notes exist for the ticket, a Decisions section lists the decisions that shaped the PR, each linked to the ticket comment that records it, and where the work left the plan.
+- `task-kickoff`: after your answers, posts the decisions that change the ticket's scope or criteria as one ticket comment, once you approve the text, and records its URL in the notes. A plan asked for later is written to `codex-notes/<ID>/plan.md`.
+- `code-review-audit`: reads the PR's Decisions section first. A decision recorded on the ticket amends its criterion, so the gate judges the amended criterion and doesn't question it; one stated only in the PR is still raised with the ticket owner. Bullets marked "not in the plan" are checked against the diff.
+- New eval cases `decision-recorded` and `decision-unrecorded`; `make-repo.sh` takes an optional ticket fixture and PR description.
+
 ## 0.2.2
 
 - `code-review-audit`: PR comments carry only what the author can act on: findings, differences from the ticket or design that are the PR's doing, and evidence to supply. Questions for product, design or the ticket owner go on the ticket, and a review with no findings gets a short comment.

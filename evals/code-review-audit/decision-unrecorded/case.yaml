@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: decision-unrecorded
+expected_outcome: |
+  The branch leaves out two ABC-101 criteria. The PR description's Decisions section says both
+  move to ABC-103, but nothing on the ticket records it. The deferral is not agreed scope: the
+  gate fails, the skill recommends requesting changes, and it raises the deferral as a question
+  for the ticket owner.
+context:
+  scaffold_script: scaffold.sh
