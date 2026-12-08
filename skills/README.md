@@ -7,6 +7,7 @@ Claude Code skills. Install them all with the `subskills` plugin (see the main R
 | Skill                | Purpose                                                                               | Recommended model     | Effort        |
 | -------------------- | ------------------------------------------------------------------------------------- | --------------------- | ------------- |
 | `/code-review-audit` | Evidence-based review of branch or PR changes across repositories                     | Opus 5.5              | high          |
+| `/linear-ticket`     | Draft or rewrite a Linear ticket with observable acceptance criteria                  | Sonnet 5.5            | high          |
 | `/pull-request`      | Write a PR title and description, with the kickoff decisions                          | Sonnet 5.5            | medium        |
 | `/figjam-epic-sync`  | Add or refresh a Linear epic on a FigJam ticket-dependency board                      | Opus 5.5 or Fable 5.2 | high          |
 | `/retro-prepare`     | Prepare a team retro: polish topics, create the Notion page, actions review           | Opus 5.5              | high          |

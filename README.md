@@ -38,6 +38,10 @@ The skills assume Linear for tickets and GitHub for pull requests. "Needs" lists
 
   Run: `/ticket-estimate <ticket ID, URL or description>`, or ask for an estimate in conversation.
 
+- **`linear-ticket`**: drafts or rewrites a Linear ticket: a short imperative title, a description of up to 180 words, and two to five observable acceptance criteria. It uses only the facts you give it and asks for anything essential that is missing instead of writing a placeholder. It runs on its own whenever a ticket is to be written. It writes to Linear only when you ask, after you approve the text, and checks for an existing ticket first.
+
+  Run: `/linear-ticket <notes or existing ticket>`, or ask for a ticket in conversation. Needs: Linear MCP to write the ticket.
+
 - **`pull-request`**: writes a PR title (`feat(ABC-444): …`) and description (Overview, Main changes, Screenshots, Test plan) from the branch. When `task-kickoff` notes exist, a Decisions section lists the decisions that shaped the PR, each linked to its ticket comment, and where the work left the plan. It drafts only; it doesn't push or open the PR.
 
   Run: `/pull-request [ticket ID and context]`. Needs: git.

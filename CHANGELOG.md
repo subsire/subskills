@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- New `linear-ticket` skill, moved from the `engineering-workflows` plugin: drafts or rewrites a Linear ticket from the facts given. It now asks for missing essential information instead of writing `[TBD]`, runs whenever a ticket is to be written without being named, and writes to Linear only on request, after approval and a check for an existing ticket.
+
 ## 0.3.0
 
 - New `pull-request` skill, moved from the `technis` plugin: writes the PR title and description. When `task-kickoff` notes exist for the ticket, a Decisions section lists the decisions that shaped the PR, each linked to the ticket comment that records it, and where the work left the plan.

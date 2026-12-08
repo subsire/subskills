@@ -11,7 +11,7 @@
     {
       "name": "subskills",
       "source": "./",
-      "description": "Engineering workflow skills: ticket kickoff, ticket estimates, pull request descriptions, code review with an acceptance-criteria gate, FigJam epic boards and team retros, plus the Engineering colleague output style.",
+      "description": "Engineering workflow skills: ticket kickoff, ticket drafting, ticket estimates, pull request descriptions, code review with an acceptance-criteria gate, FigJam epic boards and team retros, plus the Engineering colleague output style.",
       "category": "productivity"
     }
   ]
