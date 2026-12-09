@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+
+- `task-kickoff`: recommends Opus 5.5 with high effort, in its description and in `skills/README.md`, instead of the outdated "Sonnet 5".
+- README: the ticket skills are grouped as one workflow, from ticket to merge, with a diagram; `ticket-estimate` is marked optional.
+
 ## 0.4.0
 
 - New `linear-ticket` skill, moved from the `engineering-workflows` plugin: drafts or rewrites a Linear ticket from the facts given. It now asks for missing essential information instead of writing `[TBD]`, runs whenever a ticket is to be written without being named, and writes to Linear only on request, after approval and a check for an existing ticket.
