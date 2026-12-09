@@ -1,6 +1,6 @@
 ---
 name: task-kickoff
-description: "Kick off a Linear ticket from the current repository: read the ticket, comments, linked resources and explicitly related tickets, create the branch, and ask every question needed to clarify specs and implementation. No planning, no code. Recommended model: Sonnet 5 with high effort."
+description: "Kick off a Linear ticket from the current repository: read the ticket, comments, linked resources and explicitly related tickets, create the branch, and ask every question needed to clarify specs and implementation. No planning, no code. Recommended model: Opus 5.5 with high effort."
 argument-hint: [ticket ID or Linear URL] [optional context or instructions]
 disable-model-invocation: true
 ---
