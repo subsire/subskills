@@ -28,19 +28,32 @@ To install a single skill, or to edit skills and see changes immediately, symlin
 
 The skills assume Linear for tickets and GitHub for pull requests. "Needs" lists the tools each one uses. The Run lines use the short names of a manual install; add the `subskills:` prefix when installed as a plugin.
 
-### Tickets and code
+### From ticket to merge
 
-- **`task-kickoff`**: starts work on a Linear ticket from the current repository. It reads the ticket, its comments, linked resources and related tickets with their PRs, creates the branch (`feat/ABC-444-short-title`), and asks every question that could change the plan, grouped by spec, design, technical and dependencies. It writes no plan and no code. Notes go to a gitignored `codex-notes/<ID>/kickoff.md`. Once you answer, it posts the decisions that change the ticket's scope or criteria as one comment on the ticket, after you approve the text. A plan asked for later goes to `codex-notes/<ID>/plan.md`.
+```mermaid
+flowchart LR
+    ticket["/linear-ticket<br/>write the ticket"] --> estimate["/ticket-estimate<br/>size it"]
+    estimate --> kickoff["/task-kickoff<br/>branch and questions"]
+    kickoff --> build(["implement"])
+    build --> pr["/pull-request<br/>title and description"]
+    pr --> review["/code-review-audit<br/>gate, then review"]
+    review -- "changes requested" --> build
+    review -- "approved" --> merge(["merge"])
+```
 
-  Run: `/task-kickoff <ticket ID or URL> [context]`. Needs: Linear MCP, git.
+Implementation and merge are yours; the skills cover the steps around them. The kickoff decisions travel with the work: `task-kickoff` posts them on the ticket, `pull-request` lists them in a Decisions section, and `code-review-audit` reads them as amendments to the acceptance criteria.
+
+- **`linear-ticket`**: drafts or rewrites a Linear ticket: a short imperative title, a description of up to 180 words, and two to five observable acceptance criteria. It uses only the facts you give it and asks for anything essential that is missing instead of writing a placeholder. It runs on its own whenever a ticket is to be written. It writes to Linear only when you ask, after you approve the text, and checks for an existing ticket first.
+
+  Run: `/linear-ticket <notes or existing ticket>`, or ask for a ticket in conversation. Needs: Linear MCP to write the ticket.
 
 - **`ticket-estimate`**: sizes a ticket on a T-shirt scale (XS under 3 hours to XL over 5 days). The size covers everything from "In progress" to "Done": code, review, testing, release and proof in production. It proposes a split for an XL and names what is missing when a ticket can't be sized.
 
   Run: `/ticket-estimate <ticket ID, URL or description>`, or ask for an estimate in conversation.
 
-- **`linear-ticket`**: drafts or rewrites a Linear ticket: a short imperative title, a description of up to 180 words, and two to five observable acceptance criteria. It uses only the facts you give it and asks for anything essential that is missing instead of writing a placeholder. It runs on its own whenever a ticket is to be written. It writes to Linear only when you ask, after you approve the text, and checks for an existing ticket first.
+- **`task-kickoff`**: starts work on a Linear ticket from the current repository. It reads the ticket, its comments, linked resources and related tickets with their PRs, creates the branch (`feat/ABC-444-short-title`), and asks every question that could change the plan, grouped by spec, design, technical and dependencies. It writes no plan and no code. Notes go to a gitignored `codex-notes/<ID>/kickoff.md`. Once you answer, it posts the decisions that change the ticket's scope or criteria as one comment on the ticket, after you approve the text. A plan asked for later goes to `codex-notes/<ID>/plan.md`.
 
-  Run: `/linear-ticket <notes or existing ticket>`, or ask for a ticket in conversation. Needs: Linear MCP to write the ticket.
+  Run: `/task-kickoff <ticket ID or URL> [context]`. Needs: Linear MCP, git.
 
 - **`pull-request`**: writes a PR title (`feat(ABC-444): …`) and description (Overview, Main changes, Screenshots, Test plan) from the branch. When `task-kickoff` notes exist, a Decisions section lists the decisions that shaped the PR, each linked to its ticket comment, and where the work left the plan. It drafts only; it doesn't push or open the PR.
 
