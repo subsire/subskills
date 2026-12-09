@@ -32,8 +32,9 @@ The skills assume Linear for tickets and GitHub for pull requests. "Needs" lists
 
 ```mermaid
 flowchart LR
-    ticket["/linear-ticket<br/>write the ticket"] --> estimate["/ticket-estimate<br/>size it"]
-    estimate --> kickoff["/task-kickoff<br/>branch and questions"]
+    ticket["/linear-ticket<br/>write the ticket"] -.-> estimate["/ticket-estimate<br/>size it (optional)"]
+    estimate -.-> kickoff["/task-kickoff<br/>branch and questions"]
+    ticket --> kickoff
     kickoff --> build(["implement"])
     build --> pr["/pull-request<br/>title and description"]
     pr --> review["/code-review-audit<br/>gate, then review"]
